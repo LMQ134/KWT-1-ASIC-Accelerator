@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+</style>
+
+<text x="55" y="76" font-size="40" font-weight="700" fill="#163548">Task Execution Pipeline and Compute/DMA Overlap</text>
+<text x="55" y="126" font-size="24" fill="#506776">CPU cold-loads tensors into shared SRAM first, then NICE32 pipelines weight streaming, compute, and writeback (not to scale)</text>
+<polyline points="55,154 1545,154" fill="none" stroke="#163548" stroke-width="3"/>
+
+<text x="55" y="216" font-size="29" font-weight="700" fill="#163548">Shared-SRAM v2 total: 274,603 cycles = 104,553 CPU cold load + 170,050 NICE execution</text>
+
+<!-- Top proportion bar -->
+<rect x="235" y="248" width="485" height="62" fill="#FFD47C" stroke="#163548" stroke-width="2"/>
+<text x="477.5" y="289" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">CPU Cold Load (38.07%)</text>
+<rect x="720" y="248" width="790" height="62" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="1115" y="289" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">NICE Execution (61.93%)</text>
+
+<!-- Swimlane labels & baselines -->
+<text x="125" y="430" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">E203 CPU</text>
+<polyline points="235,452 1510,452" fill="none" stroke="#506776" stroke-width="3"/>
+
+<text x="125" y="540" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">DMA Read</text>
+<polyline points="235,562 1510,562" fill="none" stroke="#506776" stroke-width="3"/>
+
+<text x="125" y="650" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">32-Lane PE</text>
+<polyline points="235,672 1510,672" fill="none" stroke="#506776" stroke-width="3"/>
+
+<text x="125" y="760" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">DMA Write</text>
+<polyline points="235,782 1510,782" fill="none" stroke="#506776" stroke-width="3"/>
+
+<!-- Dashed vertical phase markers -->
+<polyline points="535,342 535,794" fill="none" stroke="#7d90a0" stroke-width="2.5" stroke-dasharray="11 8"/>
+<polyline points="650,342 650,794" fill="none" stroke="#7d90a0" stroke-width="2.5" stroke-dasharray="11 8"/>
+<polyline points="945,342 945,794" fill="none" stroke="#7d90a0" stroke-width="2.5" stroke-dasharray="11 8"/>
+<polyline points="1220,342 1220,794" fill="none" stroke="#7d90a0" stroke-width="2.5" stroke-dasharray="11 8"/>
+<polyline points="1335,342 1335,794" fill="none" stroke="#7d90a0" stroke-width="2.5" stroke-dasharray="11 8"/>
+<polyline points="1510,342 1510,794" fill="none" stroke="#7d90a0" stroke-width="2.5" stroke-dasharray="11 8"/>
+
+<!-- CPU blocks -->
+<rect x="235" y="390" width="300" height="62" fill="#FFD47C" stroke="#163548" stroke-width="2"/>
+<text x="385" y="416" text-anchor="middle" font-size="22" font-weight="700" fill="#163548">Load X / W / bias</text>
+<text x="385" y="443" text-anchor="middle" font-size="20" font-weight="600" fill="#163548">into Shared SRAM</text>
+
+<rect x="535" y="390" width="115" height="62" fill="#FFD47C" stroke="#163548" stroke-width="2"/>
+<text x="592.5" y="416" text-anchor="middle" font-size="21" font-weight="700" fill="#163548">NICE</text>
+<text x="592.5" y="443" text-anchor="middle" font-size="21" font-weight="700" fill="#163548">Config</text>
+
+<!-- DMA Read blocks -->
+<rect x="650" y="500" width="100" height="62" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="700" y="539" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">All X</text>
+
+<rect x="750" y="500" width="95" height="62" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="797.5" y="539" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">bias</text>
+
+<rect x="845" y="500" width="100" height="62" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="895" y="539" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">W0</text>
+
+<rect x="945" y="500" width="275" height="62" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="1082.5" y="539" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Stream W1–W7</text>
+
+<!-- Compute block -->
+<rect x="945" y="610" width="390" height="62" fill="#E2F0EA" stroke="#163548" stroke-width="2"/>
+<text x="1140" y="650" text-anchor="middle" font-size="25" font-weight="700" fill="#163548">Compute across W0–W7</text>
+
+<!-- Writeback block -->
+<rect x="1220" y="720" width="290" height="62" fill="#BBD8EF" stroke="#163548" stroke-width="2"/>
+<text x="1365" y="759" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Write completed Y</text>
+
+<!-- Event callouts (with white backing so dashed lines stay behind text) -->
+<rect x="865" y="346" width="160" height="32" rx="4" fill="#ffffff"/>
+<text x="945" y="370" text-anchor="middle" font-size="22" font-weight="700" fill="#B96328">Launch core</text>
+
+<rect x="1038" y="458" width="364" height="32" rx="4" fill="#ffffff"/>
+<text x="1220" y="482" text-anchor="middle" font-size="21" font-weight="700" fill="#B96328">Start Y writeback after W finishes</text>
+
+<rect x="1250" y="680" width="170" height="32" rx="4" fill="#ffffff"/>
+<text x="1335" y="704" text-anchor="middle" font-size="21" font-weight="700" fill="#B96328">Compute done</text>
+
+<!-- Footer banner -->
+<rect x="55" y="816" width="1490" height="58" fill="#F1F4F6" stroke="#163548" stroke-width="2"/>
+<text x="800" y="853" text-anchor="middle" font-size="24" fill="#163548">Two overlapped phases: Compute + W1–W7 streaming, then Compute + Y writeback (with a short Y drain tail at the end).</text>
+</svg>

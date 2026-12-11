@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+</style>
+
+<text x="55" y="76" font-size="40" font-weight="700" fill="#163548">Two-Level Memory Hierarchy and Bus Traffic Ledger</text>
+<text x="55" y="126" font-size="24" fill="#506776">Shared SRAM holds task inputs and final outputs; internal SRAM supplies parallel operands to the 32-lane PE array</text>
+<polyline points="55,154 1545,154" fill="none" stroke="#163548" stroke-width="3"/>
+
+<!-- ITCM -->
+<rect x="65" y="245" width="265" height="110" fill="#F1F4F6" stroke="#163548" stroke-width="2"/>
+<text x="197.5" y="290" text-anchor="middle" font-size="27" font-weight="700" fill="#163548">ITCM</text>
+<text x="197.5" y="328" text-anchor="middle" font-size="21" font-weight="600" fill="#506776">Code &amp; RO load source</text>
+
+<!-- E203 CPU -->
+<rect x="405" y="245" width="250" height="110" fill="#FFD47C" stroke="#163548" stroke-width="2"/>
+<text x="530" y="290" text-anchor="middle" font-size="27" font-weight="700" fill="#163548">E203 CPU</text>
+<text x="530" y="328" text-anchor="middle" font-size="21" font-weight="600" fill="#163548">Executes cold load</text>
+
+<!-- Shared SRAM -->
+<rect x="755" y="218" width="305" height="180" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="907.5" y="280" text-anchor="middle" font-size="28" font-weight="700" fill="#163548">Shared SRAM</text>
+<text x="907.5" y="320" text-anchor="middle" font-size="28" font-weight="700" fill="#163548">512 KiB</text>
+<text x="907.5" y="358" text-anchor="middle" font-size="24" font-weight="600" fill="#163548">X / W / bias / Y</text>
+
+<!-- Internal SRAM -->
+<rect x="1185" y="218" width="345" height="180" fill="#E2F0EA" stroke="#163548" stroke-width="2"/>
+<text x="1357.5" y="280" text-anchor="middle" font-size="27" font-weight="700" fill="#163548">Internal SRAM</text>
+<text x="1357.5" y="320" text-anchor="middle" font-size="27" font-weight="700" fill="#163548">128 KiB</text>
+<text x="1357.5" y="358" text-anchor="middle" font-size="24" font-weight="600" fill="#163548">X / W / bias / Y</text>
+
+<!-- Arrows between top blocks -->
+<polyline points="330,300 402,300" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M405 300 L390 307 L390 293 Z" fill="#28658E"/>
+
+<polyline points="655,300 752,300" fill="none" stroke="#B96328" stroke-width="3"/>
+<path d="M755 300 L740 307 L740 293 Z" fill="#B96328"/>
+
+<polyline points="1060,264 1182,264" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M1185 264 L1170 271 L1170 257 Z" fill="#28658E"/>
+
+<polyline points="1185,358 1063,358" fill="none" stroke="#B96328" stroke-width="3"/>
+<path d="M1060 358 L1075 351 L1075 365 Z" fill="#B96328"/>
+
+<!-- Transfer annotations -->
+<text x="615" y="450" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">(1) CPU → Shared SRAM</text>
+<text x="615" y="484" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">11,616 words</text>
+<text x="615" y="518" text-anchor="middle" font-size="22" font-weight="600" fill="#506776">46,464 B</text>
+
+<text x="1125" y="196" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">(2) DMA Read: 11,616 words</text>
+
+<text x="1030" y="450" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">(3) Full Y Writeback</text>
+<text x="1030" y="484" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">12,672 words</text>
+<text x="1030" y="518" text-anchor="middle" font-size="22" font-weight="600" fill="#506776">50,688 B</text>
+
+<!-- 32-Lane PE -->
+<rect x="1185" y="564" width="345" height="112" fill="#BBD8EF" stroke="#163548" stroke-width="2"/>
+<text x="1357.5" y="610" text-anchor="middle" font-size="27" font-weight="700" fill="#163548">32-Lane PE Array</text>
+<text x="1357.5" y="648" text-anchor="middle" font-size="23" font-weight="600" fill="#163548">MAC → round / sat16</text>
+
+<polyline points="1285,398 1285,561" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M1285 564 L1278 549 L1292 549 Z" fill="#28658E"/>
+
+<polyline points="1430,564 1430,401" fill="none" stroke="#B96328" stroke-width="3"/>
+<path d="M1430 398 L1437 413 L1423 413 Z" fill="#B96328"/>
+
+<!-- Protocol note box -->
+<rect x="65" y="564" width="995" height="112" fill="#F1F4F6" stroke="#163548" stroke-width="2"/>
+<text x="562.5" y="610" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">All shared-SRAM traffic goes over E203's native 32-bit System Bus &amp; ICB</text>
+<text x="562.5" y="648" text-anchor="middle" font-size="24" fill="#506776">No side-door memory port or testbench pre-loading into shared SRAM</text>
+
+<!-- Ledger total -->
+<text x="65" y="742" font-size="28" font-weight="700" fill="#163548">Shared-port ledger: 11,616 writes + 11,616 reads + 12,672 writes = 35,904 bus transactions</text>
+
+<rect x="65" y="802" width="1465" height="66" fill="#FFD47C" stroke="#163548" stroke-width="2"/>
+<text x="797.5" y="844" text-anchor="middle" font-size="25" font-weight="600" fill="#163548">143,616 B total timed bus payload per task (excluding post-task software verification outside the timer window)</text>
+</svg>

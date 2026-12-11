@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+</style>
+
+<text x="55" y="76" font-size="40" font-weight="700" fill="#163548">Dataflow Tradeoff: 4-Row Interleaved Reuse vs. Full 99-Row Reuse</text>
+<text x="55" y="126" font-size="24" fill="#506776">Both execute the exact same 1,622,016 MACs and require the same cold weight load from system memory</text>
+<polyline points="55,154 1545,154" fill="none" stroke="#163548" stroke-width="3"/>
+
+<!-- Column headers -->
+<rect x="65" y="200" width="700" height="65" fill="#BBD8EF" stroke="#163548" stroke-width="2"/>
+<text x="415" y="243" text-anchor="middle" font-size="29" font-weight="700" fill="#163548">Chosen: 4-Row Interleaved Reuse</text>
+
+<rect x="835" y="200" width="700" height="65" fill="#F1F4F6" stroke="#163548" stroke-width="2"/>
+<text x="1185" y="243" text-anchor="middle" font-size="29" font-weight="700" fill="#163548">Alternative: Full 99-Row Reuse</text>
+
+<!-- Shared W vector -->
+<rect x="105" y="310" width="620" height="68" fill="#FFD47C" stroke="#163548" stroke-width="2"/>
+<text x="415" y="354" text-anchor="middle" font-size="27" font-weight="700" fill="#163548">Same 32-weight vector</text>
+
+<rect x="875" y="310" width="620" height="68" fill="#FFD47C" stroke="#163548" stroke-width="2"/>
+<text x="1185" y="354" text-anchor="middle" font-size="27" font-weight="700" fill="#163548">Same 32-weight vector</text>
+
+<!-- Left branches -->
+<polyline points="415,378 415,416 177,416 177,452" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M177 454 L170 439 L184 439 Z" fill="#28658E"/>
+<rect x="105" y="454" width="145" height="68" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="177.5" y="497" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Row 0</text>
+
+<polyline points="415,378 415,416 332,416 332,452" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M332 454 L325 439 L339 439 Z" fill="#28658E"/>
+<rect x="260" y="454" width="145" height="68" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="332.5" y="497" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Row 1</text>
+
+<polyline points="415,378 415,416 487,416 487,452" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M487 454 L480 439 L494 439 Z" fill="#28658E"/>
+<rect x="415" y="454" width="145" height="68" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="487.5" y="497" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Row 2</text>
+
+<polyline points="415,378 415,416 642,416 642,452" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M642 454 L635 439 L649 439 Z" fill="#28658E"/>
+<rect x="570" y="454" width="145" height="68" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="642.5" y="497" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Row 3</text>
+
+<!-- Right branches -->
+<polyline points="1185,378 1185,416 947,416 947,452" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M947 454 L940 439 L954 439 Z" fill="#28658E"/>
+<rect x="875" y="454" width="145" height="68" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="947.5" y="497" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Row 0</text>
+
+<polyline points="1185,378 1185,416 1102,416 1102,452" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M1102 454 L1095 439 L1109 439 Z" fill="#28658E"/>
+<rect x="1030" y="454" width="145" height="68" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="1102.5" y="497" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Row 1</text>
+
+<polyline points="1185,378 1185,416 1257,416 1257,452" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M1257 454 L1250 439 L1264 439 Z" fill="#28658E"/>
+<rect x="1185" y="454" width="145" height="68" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="1257.5" y="497" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">...</text>
+
+<polyline points="1185,378 1185,416 1412,416 1412,452" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M1412 454 L1405 439 L1419 439 Z" fill="#28658E"/>
+<rect x="1340" y="454" width="145" height="68" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="1412.5" y="497" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Row 98</text>
+
+<!-- Captions -->
+<text x="415" y="558" text-anchor="middle" font-size="22" fill="#506776">4 rows time-shared across 32 PEs</text>
+<text x="1185" y="558" text-anchor="middle" font-size="22" fill="#506776">99 rows time-shared across the same 32 PEs</text>
+
+<!-- Live partial sums boxes -->
+<rect x="105" y="584" width="620" height="102" fill="#E2F0EA" stroke="#163548" stroke-width="2"/>
+<text x="415" y="627" text-anchor="middle" font-size="27" font-weight="700" fill="#163548">Live partial sums: 4 × 32 × 38 bit</text>
+<text x="415" y="665" text-anchor="middle" font-size="25" font-weight="600" fill="#163548">608 B — fits in local registers</text>
+
+<rect x="875" y="584" width="620" height="102" fill="#FFD47C" stroke="#163548" stroke-width="2"/>
+<text x="1185" y="627" text-anchor="middle" font-size="27" font-weight="700" fill="#163548">Live partial sums: 99 × 32 × 38 bit</text>
+<text x="1185" y="665" text-anchor="middle" font-size="25" font-weight="600" fill="#163548">~14.7 KiB — needs SRAM read-modify-write</text>
+
+<!-- Bottom comparisons -->
+<text x="415" y="736" text-anchor="middle" font-size="25" font-weight="700" fill="#163548">Internal W reads: 409,600 INT16</text>
+<text x="415" y="772" text-anchor="middle" font-size="23" fill="#506776">Small state, clean register pipeline &amp; control</text>
+
+<text x="1185" y="736" text-anchor="middle" font-size="25" font-weight="700" fill="#163548">Internal W reads: 16,384 INT16 (25× fewer)</text>
+<text x="1185" y="772" text-anchor="middle" font-size="23" fill="#506776">Heavy partial-sum storage &amp; RMW port pressure</text>
+
+<!-- Footer banner -->
+<rect x="65" y="814" width="1470" height="60" fill="#F1F4F6" stroke="#163548" stroke-width="2"/>
+<text x="800" y="852" text-anchor="middle" font-size="24" fill="#163548">Takeaway: cutting internal W reads 25× does not give 25× throughput; external cold weight loading still runs once.</text>
+</svg>

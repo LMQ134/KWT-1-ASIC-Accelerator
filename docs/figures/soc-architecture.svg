@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+  <marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse">
+    <path d="M0 0 L9 4 L0 8 Z" fill="#405368"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #26394d; }
+</style>
+
+<!-- Accelerator boundary -->
+<rect x="680" y="40" width="670" height="765" rx="18" fill="#fbfcfe" stroke="#9bb0c7" stroke-width="2"/>
+<text x="708" y="80" font-size="27" font-weight="700">NICE32 Accelerator</text>
+
+<!-- E203 CPU -->
+<rect x="55" y="110" width="310" height="100" rx="12" fill="#edf3fa" stroke="#405368" stroke-width="2"/>
+<text x="210" y="170" text-anchor="middle" font-size="31" font-weight="700">E203 CPU</text>
+
+<!-- NICE Frontend -->
+<rect x="720" y="110" width="245" height="100" rx="12" fill="#edf3fa" stroke="#405368" stroke-width="2"/>
+<text x="842.5" y="153" text-anchor="middle" font-size="27" font-weight="700">NICE</text>
+<text x="842.5" y="187" text-anchor="middle" font-size="27" font-weight="700">Frontend</text>
+
+<!-- DMA Controller -->
+<rect x="1045" y="110" width="265" height="100" rx="12" fill="#edf3fa" stroke="#405368" stroke-width="2"/>
+<text x="1177.5" y="153" text-anchor="middle" font-size="27" font-weight="700">DMA</text>
+<text x="1177.5" y="187" text-anchor="middle" font-size="27" font-weight="700">Controller</text>
+
+<!-- Control arrows -->
+<polyline points="365,160 720,160" fill="none" stroke="#405368" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)" stroke-dasharray="11 9"/>
+<text x="542" y="142" text-anchor="middle" font-size="23" font-weight="600">Config / Done</text>
+<polyline points="965,160 1045,160" fill="none" stroke="#405368" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)" stroke-dasharray="11 9"/>
+
+<!-- LSU / BIU -->
+<rect x="55" y="345" width="475" height="110" rx="12" fill="#edf3fa" stroke="#405368" stroke-width="2"/>
+<text x="292.5" y="390" text-anchor="middle" font-size="30" font-weight="700">LSU / BIU</text>
+<text x="292.5" y="432" text-anchor="middle" font-size="26">32-bit System Bus</text>
+
+<!-- CPU <-> LSU/BIU -->
+<polyline points="210,210 210,345" fill="none" stroke="#405368" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+<!-- DMA <-> System Bus -->
+<polyline points="1177.5,210 1177.5,278 605,278 605,400 530,400" fill="none" stroke="#405368" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="890" y="262" text-anchor="middle" font-size="23" font-weight="600">NICE Memory Access</text>
+
+<!-- SysMem Controller -->
+<rect x="55" y="520" width="475" height="82" rx="12" fill="#f0f2f4" stroke="#405368" stroke-width="2"/>
+<text x="292.5" y="571" text-anchor="middle" font-size="29" font-weight="700">SysMem Controller</text>
+<polyline points="292.5,455 292.5,520" fill="none" stroke="#405368" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="315" y="496" font-size="23" font-weight="600">32-bit ICB</text>
+
+<!-- Shared SRAM -->
+<rect x="55" y="670" width="475" height="105" rx="12" fill="#eaf5ee" stroke="#405368" stroke-width="2"/>
+<text x="292.5" y="714" text-anchor="middle" font-size="30" font-weight="700">Shared SRAM (512 KiB)</text>
+<text x="292.5" y="756" text-anchor="middle" font-size="26">X · W · bias · Y</text>
+<polyline points="292.5,602 292.5,670" fill="none" stroke="#405368" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+<!-- Internal SRAM -->
+<rect x="720" y="350" width="590" height="165" rx="12" fill="#eaf5ee" stroke="#405368" stroke-width="2"/>
+<text x="1015" y="395" text-anchor="middle" font-size="29" font-weight="700">Internal SRAM (128 KiB, 226 Macros)</text>
+
+<rect x="742" y="422" width="124" height="72" rx="10" fill="#ffffff" stroke="#405368" stroke-width="2"/>
+<text x="804" y="452" text-anchor="middle" font-size="24" font-weight="700">X</text>
+<text x="804" y="482" text-anchor="middle" font-size="21">16 KiB</text>
+
+<rect x="882" y="422" width="124" height="72" rx="10" fill="#ffffff" stroke="#405368" stroke-width="2"/>
+<text x="944" y="452" text-anchor="middle" font-size="24" font-weight="700">W</text>
+<text x="944" y="482" text-anchor="middle" font-size="21">32 KiB</text>
+
+<rect x="1022" y="422" width="124" height="72" rx="10" fill="#ffffff" stroke="#405368" stroke-width="2"/>
+<text x="1084" y="452" text-anchor="middle" font-size="24" font-weight="700">bias</text>
+<text x="1084" y="482" text-anchor="middle" font-size="21">16 KiB</text>
+
+<rect x="1162" y="422" width="124" height="72" rx="10" fill="#ffffff" stroke="#405368" stroke-width="2"/>
+<text x="1224" y="452" text-anchor="middle" font-size="24" font-weight="700">Y</text>
+<text x="1224" y="482" text-anchor="middle" font-size="21">64 KiB</text>
+
+<!-- DMA <-> Internal SRAM -->
+<polyline points="1177.5,278 1177.5,350" fill="none" stroke="#405368" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+<!-- 32-Lane PE Array -->
+<rect x="720" y="635" width="590" height="135" rx="12" fill="#fff2de" stroke="#405368" stroke-width="2"/>
+<text x="1015" y="676" text-anchor="middle" font-size="29" font-weight="700">32-Lane INT16 PE Array</text>
+
+<rect x="742" y="700" width="124" height="50" rx="10" fill="#ffffff" stroke="#405368" stroke-width="2"/>
+<text x="804" y="733" text-anchor="middle" font-size="24" font-weight="600">PE0</text>
+
+<rect x="882" y="700" width="124" height="50" rx="10" fill="#ffffff" stroke="#405368" stroke-width="2"/>
+<text x="944" y="733" text-anchor="middle" font-size="24" font-weight="600">PE1</text>
+
+<rect x="1022" y="700" width="124" height="50" rx="10" fill="#ffffff" stroke="#405368" stroke-width="2"/>
+<text x="1084" y="733" text-anchor="middle" font-size="24" font-weight="600">...</text>
+
+<rect x="1162" y="700" width="124" height="50" rx="10" fill="#ffffff" stroke="#405368" stroke-width="2"/>
+<text x="1224" y="733" text-anchor="middle" font-size="24" font-weight="600">PE31</text>
+
+<!-- Internal SRAM <-> PE Array -->
+<polyline points="1015,515 1015,635" fill="none" stroke="#405368" stroke-width="3" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+</style>
+
+<text x="55" y="76" font-size="40" font-weight="700" fill="#163548">Weight Column-Group Partitioning (W0–W7) and Output Mapping</text>
+<text x="55" y="126" font-size="24" fill="#506776">Grouped by output columns: each W group is 64×32 (4 KiB) and reused across all 99 input rows</text>
+<polyline points="55,154 1545,154" fill="none" stroke="#163548" stroke-width="3"/>
+
+<text x="125" y="286" text-anchor="middle" font-size="32" font-weight="700" fill="#163548">W</text>
+<text x="125" y="326" text-anchor="middle" font-size="26" font-weight="600" fill="#506776">64 rows</text>
+
+<!-- W0..W7 -->
+<rect x="210" y="218" width="162" height="172" fill="#FFD47C" stroke="#163548" stroke-width="2"/>
+<text x="291" y="276" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">W0</text>
+<text x="291" y="312" text-anchor="middle" font-size="21" font-weight="600" fill="#163548">Cols 0–31</text>
+<text x="291" y="346" text-anchor="middle" font-size="22" font-weight="700" fill="#163548">4 KiB</text>
+<polyline points="291,390 291,528" fill="none" stroke="#B96328" stroke-width="3"/>
+<path d="M291 530 L284 515 L298 515 Z" fill="#B96328"/>
+
+<rect x="372" y="218" width="162" height="172" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="453" y="276" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">W1</text>
+<text x="453" y="312" text-anchor="middle" font-size="21" font-weight="600" fill="#163548">Cols 32–63</text>
+<text x="453" y="346" text-anchor="middle" font-size="22" font-weight="700" fill="#163548">4 KiB</text>
+<polyline points="453,390 453,528" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M453 530 L446 515 L460 515 Z" fill="#28658E"/>
+
+<rect x="534" y="218" width="162" height="172" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="615" y="276" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">W2</text>
+<text x="615" y="312" text-anchor="middle" font-size="21" font-weight="600" fill="#163548">Cols 64–95</text>
+<text x="615" y="346" text-anchor="middle" font-size="22" font-weight="700" fill="#163548">4 KiB</text>
+<polyline points="615,390 615,528" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M615 530 L608 515 L622 515 Z" fill="#28658E"/>
+
+<rect x="696" y="218" width="162" height="172" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="777" y="276" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">W3</text>
+<text x="777" y="312" text-anchor="middle" font-size="21" font-weight="600" fill="#163548">Cols 96–127</text>
+<text x="777" y="346" text-anchor="middle" font-size="22" font-weight="700" fill="#163548">4 KiB</text>
+<polyline points="777,390 777,528" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M777 530 L770 515 L784 515 Z" fill="#28658E"/>
+
+<rect x="858" y="218" width="162" height="172" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="939" y="276" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">W4</text>
+<text x="939" y="312" text-anchor="middle" font-size="21" font-weight="600" fill="#163548">Cols 128–159</text>
+<text x="939" y="346" text-anchor="middle" font-size="22" font-weight="700" fill="#163548">4 KiB</text>
+<polyline points="939,390 939,528" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M939 530 L932 515 L946 515 Z" fill="#28658E"/>
+
+<rect x="1020" y="218" width="162" height="172" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="1101" y="276" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">W5</text>
+<text x="1101" y="312" text-anchor="middle" font-size="21" font-weight="600" fill="#163548">Cols 160–191</text>
+<text x="1101" y="346" text-anchor="middle" font-size="22" font-weight="700" fill="#163548">4 KiB</text>
+<polyline points="1101,390 1101,528" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M1101 530 L1094 515 L1108 515 Z" fill="#28658E"/>
+
+<rect x="1182" y="218" width="162" height="172" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="1263" y="276" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">W6</text>
+<text x="1263" y="312" text-anchor="middle" font-size="21" font-weight="600" fill="#163548">Cols 192–223</text>
+<text x="1263" y="346" text-anchor="middle" font-size="22" font-weight="700" fill="#163548">4 KiB</text>
+<polyline points="1263,390 1263,528" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M1263 530 L1256 515 L1270 515 Z" fill="#28658E"/>
+
+<rect x="1344" y="218" width="162" height="172" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="1425" y="276" text-anchor="middle" font-size="26" font-weight="700" fill="#163548">W7</text>
+<text x="1425" y="312" text-anchor="middle" font-size="21" font-weight="600" fill="#163548">Cols 224–255</text>
+<text x="1425" y="346" text-anchor="middle" font-size="22" font-weight="700" fill="#163548">4 KiB</text>
+<polyline points="1425,390 1425,528" fill="none" stroke="#28658E" stroke-width="3"/>
+<path d="M1425 530 L1418 515 L1432 515 Z" fill="#28658E"/>
+
+<!-- Y label -->
+<text x="125" y="616" text-anchor="middle" font-size="32" font-weight="700" fill="#163548">Y</text>
+<text x="125" y="656" text-anchor="middle" font-size="26" font-weight="600" fill="#506776">99 rows</text>
+
+<!-- Y0..Y7 -->
+<rect x="210" y="530" width="162" height="190" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<rect x="210" y="530" width="162" height="44" fill="#FFD47C" stroke="#163548" stroke-width="2"/>
+<text x="291" y="560" text-anchor="middle" font-size="20" font-weight="700" fill="#163548">Active 4 rows</text>
+<text x="291" y="612" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Group 0</text>
+<text x="291" y="646" text-anchor="middle" font-size="23" font-weight="600" fill="#163548">99 × 32</text>
+<text x="291" y="680" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">6,336 B</text>
+
+<rect x="372" y="530" width="162" height="190" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="453" y="602" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Group 1</text>
+<text x="453" y="638" text-anchor="middle" font-size="23" font-weight="600" fill="#163548">99 × 32</text>
+<text x="453" y="674" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">6,336 B</text>
+
+<rect x="534" y="530" width="162" height="190" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="615" y="602" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Group 2</text>
+<text x="615" y="638" text-anchor="middle" font-size="23" font-weight="600" fill="#163548">99 × 32</text>
+<text x="615" y="674" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">6,336 B</text>
+
+<rect x="696" y="530" width="162" height="190" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="777" y="602" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Group 3</text>
+<text x="777" y="638" text-anchor="middle" font-size="23" font-weight="600" fill="#163548">99 × 32</text>
+<text x="777" y="674" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">6,336 B</text>
+
+<rect x="858" y="530" width="162" height="190" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="939" y="602" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Group 4</text>
+<text x="939" y="638" text-anchor="middle" font-size="23" font-weight="600" fill="#163548">99 × 32</text>
+<text x="939" y="674" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">6,336 B</text>
+
+<rect x="1020" y="530" width="162" height="190" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="1101" y="602" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Group 5</text>
+<text x="1101" y="638" text-anchor="middle" font-size="23" font-weight="600" fill="#163548">99 × 32</text>
+<text x="1101" y="674" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">6,336 B</text>
+
+<rect x="1182" y="530" width="162" height="190" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="1263" y="602" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Group 6</text>
+<text x="1263" y="638" text-anchor="middle" font-size="23" font-weight="600" fill="#163548">99 × 32</text>
+<text x="1263" y="674" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">6,336 B</text>
+
+<rect x="1344" y="530" width="162" height="190" fill="#DCECF9" stroke="#163548" stroke-width="2"/>
+<text x="1425" y="602" text-anchor="middle" font-size="24" font-weight="700" fill="#163548">Group 7</text>
+<text x="1425" y="638" text-anchor="middle" font-size="23" font-weight="600" fill="#163548">99 × 32</text>
+<text x="1425" y="674" text-anchor="middle" font-size="23" font-weight="700" fill="#163548">6,336 B</text>
+
+<text x="210" y="782" font-size="27" font-weight="700" fill="#163548">Execution order: W0 across all 99 rows → W1 across all 99 rows → ... → W7</text>
+<rect x="55" y="816" width="1490" height="58" fill="#F1F4F6" stroke="#163548" stroke-width="2"/>
+<text x="800" y="853" text-anchor="middle" font-size="25" fill="#163548">All 99 × 64 elements of X are reused across all 8 column groups, stepping 4 rows at a time inside each group</text>
+</svg>

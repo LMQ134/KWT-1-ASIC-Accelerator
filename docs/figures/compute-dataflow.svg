@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+  <marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path d="M0 0 L9 4 L0 8 Z" fill="#405368"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #26394d; }
+</style>
+
+<!-- Top input boxes -->
+<rect x="55" y="40" width="380" height="135" rx="12" fill="#edf3fa" stroke="#405368" stroke-width="2"/>
+<text x="245" y="82" text-anchor="middle" font-size="26" font-weight="700">X (99 × 64)</text>
+<text x="245" y="116" text-anchor="middle" font-size="22" fill="#4a5f73">4 rows at column k</text>
+<text x="245" y="150" text-anchor="middle" font-size="22" font-weight="600">X[r, k] ... X[r+3, k]</text>
+
+<rect x="490" y="40" width="470" height="135" rx="12" fill="#edf3fa" stroke="#405368" stroke-width="2"/>
+<text x="725" y="82" text-anchor="middle" font-size="26" font-weight="700">W (64 × 256)</text>
+<text x="725" y="116" text-anchor="middle" font-size="22" fill="#4a5f73">32 columns at row k</text>
+<text x="725" y="150" text-anchor="middle" font-size="22" font-weight="600">W[k, 32g] ... W[k, 32g+31]</text>
+
+<rect x="1015" y="40" width="330" height="135" rx="12" fill="#edf3fa" stroke="#405368" stroke-width="2"/>
+<text x="1180" y="82" text-anchor="middle" font-size="26" font-weight="700">bias (256)</text>
+<text x="1180" y="116" text-anchor="middle" font-size="22" fill="#4a5f73">INT32 initial values</text>
+<text x="1180" y="150" text-anchor="middle" font-size="22" font-weight="600">b[32g + l]</text>
+
+<!-- Arrows down to broadcast bar -->
+<line x1="245" y1="175" x2="245" y2="240" stroke="#405368" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="725" y1="175" x2="725" y2="240" stroke="#405368" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1180" y1="175" x2="1180" y2="240" stroke="#405368" stroke-width="3" marker-end="url(#arrow)"/>
+
+<!-- Broadcast / reuse stage -->
+<rect x="55" y="244" width="1290" height="84" rx="12" fill="#eaf5ee" stroke="#405368" stroke-width="2"/>
+<text x="700" y="295" text-anchor="middle" font-size="27" font-weight="700">Broadcast 1 X across 32 PEs · Reuse each 32-weight vector across 4 consecutive rows</text>
+
+<!-- Arrows down to PEs -->
+<line x1="195" y1="328" x2="195" y2="392" stroke="#405368" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="532" y1="328" x2="532" y2="392" stroke="#405368" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="868" y1="328" x2="868" y2="392" stroke="#405368" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1205" y1="328" x2="1205" y2="392" stroke="#405368" stroke-width="3" marker-end="url(#arrow)"/>
+
+<!-- PE0 -->
+<rect x="55" y="396" width="280" height="190" rx="12" fill="#fff2de" stroke="#405368" stroke-width="2"/>
+<text x="195" y="438" text-anchor="middle" font-size="26" font-weight="700">PE0</text>
+<text x="195" y="478" text-anchor="middle" font-size="22">16×16 INT16 Mult</text>
+<text x="195" y="516" text-anchor="middle" font-size="21" font-weight="600">acc0 · acc1 · acc2 · acc3</text>
+<text x="195" y="554" text-anchor="middle" font-size="21" fill="#4a5f73">Four 38-bit accumulators</text>
+
+<!-- PE1 -->
+<rect x="392" y="396" width="280" height="190" rx="12" fill="#fff2de" stroke="#405368" stroke-width="2"/>
+<text x="532" y="438" text-anchor="middle" font-size="26" font-weight="700">PE1</text>
+<text x="532" y="478" text-anchor="middle" font-size="22">16×16 INT16 Mult</text>
+<text x="532" y="516" text-anchor="middle" font-size="21" font-weight="600">acc0 · acc1 · acc2 · acc3</text>
+<text x="532" y="554" text-anchor="middle" font-size="21" fill="#4a5f73">Four 38-bit accumulators</text>
+
+<!-- PE... -->
+<rect x="728" y="396" width="280" height="190" rx="12" fill="#fff2de" stroke="#405368" stroke-width="2"/>
+<text x="868" y="438" text-anchor="middle" font-size="26" font-weight="700">...</text>
+<text x="868" y="478" text-anchor="middle" font-size="22">16×16 INT16 Mult</text>
+<text x="868" y="516" text-anchor="middle" font-size="21" font-weight="600">acc0 · acc1 · acc2 · acc3</text>
+<text x="868" y="554" text-anchor="middle" font-size="21" fill="#4a5f73">Four 38-bit accumulators</text>
+
+<!-- PE31 -->
+<rect x="1065" y="396" width="280" height="190" rx="12" fill="#fff2de" stroke="#405368" stroke-width="2"/>
+<text x="1205" y="438" text-anchor="middle" font-size="26" font-weight="700">PE31</text>
+<text x="1205" y="478" text-anchor="middle" font-size="22">16×16 INT16 Mult</text>
+<text x="1205" y="516" text-anchor="middle" font-size="21" font-weight="600">acc0 · acc1 · acc2 · acc3</text>
+<text x="1205" y="554" text-anchor="middle" font-size="21" fill="#4a5f73">Four 38-bit accumulators</text>
+
+<!-- Arrows down to output bar -->
+<line x1="195" y1="586" x2="195" y2="646" stroke="#405368" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="532" y1="586" x2="532" y2="646" stroke="#405368" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="868" y1="586" x2="868" y2="646" stroke="#405368" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1205" y1="586" x2="1205" y2="646" stroke="#405368" stroke-width="3" marker-end="url(#arrow)"/>
+
+<!-- Bottom output bar -->
+<rect x="55" y="650" width="1290" height="72" rx="12" fill="#f0f4f8" stroke="#405368" stroke-width="2"/>
+<text x="700" y="695" text-anchor="middle" font-size="25" font-weight="600">After k = 0..63: round &amp; sat16 → write 4 rows × 32 cols (3 rows on last tile), then advance column group</text>
+</svg>

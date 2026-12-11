@@ -1,0 +1,12 @@
+build/
+__pycache__/
+*.pyc
+*.vvp
+*.vcd
+*.log
+*.jou
+*.db
+*.lib
+*.sdf
+*.saif
+.DS_Store
